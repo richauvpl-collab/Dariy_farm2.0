@@ -1,0 +1,99 @@
+/* ==========================================================================
+   ABOUT US BANNER - REALISTIC PREMIUM DAIRY FARM AESTHETIC
+   ========================================================================== */
+
+.mf-about-banner {
+  position: relative;
+  background-color: #0b1a10;
+  overflow: hidden;
+}
+
+/* Background Image with Slow Zoom Animation */
+.mf-about-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1596733430284-f7437764b1a9?q=80&w=2500&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center center;
+    z-index: 0;
+    animation: slowZoomBanner 25s linear infinite alternate;
+    opacity: 120px;
+    opacity: 0.5;
+}
+
+@keyframes slowZoomBanner {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* Overlay gradient for crisp text readability */
+.ab-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 25, 12, 0.85) 0%, rgba(7, 25, 12, 0.6) 45%, transparent 100%);
+  z-index: 1;
+}
+
+/* Golden hour light reflection */
+.ab-sunlight-glow {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(255, 215, 100, 0.25) 0%, transparent 65%);
+  filter: blur(40px);
+  z-index: 1;
+  mix-blend-mode: screen;
+  animation: pulseSunlight 8s infinite alternate ease-in-out;
+}
+
+@keyframes pulseSunlight {
+  0% { opacity: 0.6; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Floating organic particles */
+.ab-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ab-particle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: floatUpDust 12s linear infinite;
+}
+
+.p-1 { width: 6px; height: 6px; left: 60%; bottom: -10px; animation-duration: 15s; }
+.p-2 { width: 4px; height: 4px; left: 75%; bottom: -10px; animation-duration: 10s; animation-delay: 2s; }
+.p-3 { width: 8px; height: 8px; left: 85%; bottom: -10px; animation-duration: 18s; animation-delay: 4s; opacity: 0.4; }
+.p-4 { width: 5px; height: 5px; left: 95%; bottom: -10px; animation-duration: 12s; animation-delay: 1s; }
+
+@keyframes floatUpDust {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(-300px) translateX(-50px); opacity: 0; }
+}
+
+/* Ensure content is positioned cleanly above the background */
+.mf-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive Fallbacks */
+@media (max-width: 991px) {
+  .ab-overlay-gradient {
+    background: linear-gradient(180deg, rgba(7, 25, 12, 0.8) 0%, rgba(7, 25, 12, 0.95) 100%);
+  }
+  .mf-about-banner::before {
+    background-position: center;
+  }
+}

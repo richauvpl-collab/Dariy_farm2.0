@@ -1,0 +1,277 @@
+:root {
+  --pb-primary: #2e7d32;
+  --pb-light: #66bb6a;
+  --pb-cream: #f7faf7;
+  --pb-text: #1b1b1b;
+  --pb-gray: #5f6b66;
+}
+
+.premium-product-banner {
+  position: relative;
+  background-color: var(--pb-cream);
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 1. Base Aesthetic Background */
+.pb-base-bg {
+  position: absolute;
+  inset: 0;
+  /* High quality organic farm/dairy spread background */
+  background-image: url('https://images.unsplash.com/photo-1628042566782-b7e199d254ee?q=80&w=2500&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center right;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+/* 2. Soft Gradient to ensure left text is readable */
+.pb-soft-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(247, 250, 247, 1) 0%, rgba(247, 250, 247, 0.95) 45%, rgba(247, 250, 247, 0.5) 75%, rgba(247, 250, 247, 0.1) 100%);
+  z-index: 1;
+}
+
+/* 3. Layered Dairy Product Composition */
+.pb-dairy-composition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dairy-item {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  transition: transform 0.5s ease;
+}
+
+.dairy-milk {
+  width: 320px;
+  height: 440px;
+  top: 15%;
+  right: 12%;
+  border-radius: 40px;
+  background-image: url('https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=800&auto=format&fit=crop');
+  border: 8px solid #fff;
+}
+
+.dairy-cheese {
+  width: 250px;
+  height: 200px;
+  bottom: 12%;
+  right: 28%;
+  border-radius: 30px;
+  background-image: url('https://images.unsplash.com/photo-1626844131082-256783844137?q=80&w=800&auto=format&fit=crop');
+  border: 6px solid #fff;
+}
+
+.dairy-curd {
+  width: 200px;
+  height: 200px;
+  top: 22%;
+  right: 4%;
+  border-radius: 50%;
+  background-image: url('https://images.unsplash.com/photo-1588714477688-cf160086208a?q=80&w=800&auto=format&fit=crop');
+  border: 6px solid #fff;
+}
+
+.pb-glass-flare {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: 10%;
+  top: 20%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.floating-slow { animation: float 8s infinite ease-in-out; }
+.floating-medium { animation: float 6s infinite ease-in-out reverse; }
+.floating-fast { animation: float 5s infinite ease-in-out 1s; }
+
+/* 4. Text & Content Layer */
+.pb-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.pb-minimal-content {
+  max-width: 620px;
+  padding: 60px 0;
+}
+
+.pb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background: rgba(46, 125, 50, 0.08);
+  color: var(--pb-primary);
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.pb-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--pb-light);
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(102, 187, 106, 0.7);
+  animation: pulse 2s infinite;
+}
+
+.pb-heading {
+    font-size: clamp(3rem, 5vw, 3.5rem);
+    color: var(--pb-text);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+section.premium-product-banner {
+    margin: 65px 0 0 0;
+}
+
+.pb-description {
+  font-size: 1.15rem;
+  color: var(--pb-gray);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.pb-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.pb-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pb-btn-primary {
+  background: var(--pb-primary);
+  color: #fff !important;
+  box-shadow: 0 15px 35px rgba(46, 125, 50, 0.25);
+  border: 2px solid var(--pb-primary);
+}
+
+.pb-btn-primary:hover {
+  background: #236026;
+  border-color: #236026;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(46, 125, 50, 0.35);
+}
+
+/* Floating Glass Badges */
+.pb-glass-badge {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  color: var(--pb-primary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  z-index: 4;
+}
+
+.glass-1 {
+  top: 18%;
+  right: 32%;
+  animation: float 6s infinite ease-in-out;
+}
+
+.glass-2 {
+  bottom: 22%;
+  right: 6%;
+  animation: float 7s infinite ease-in-out reverse;
+}
+
+/* Animations */
+.fade-up { animation: fadeUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.fade-up-delay { animation: fadeUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards; opacity: 0; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(102, 187, 106, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(102, 187, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(102, 187, 106, 0); }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .dairy-milk { width: 280px; height: 380px; right: 5%; }
+  .dairy-cheese { width: 220px; height: 180px; right: 28%; }
+  .dairy-curd { width: 160px; height: 160px; right: -2%; }
+  .glass-1 { right: 25%; }
+}
+
+@media (max-width: 991px) {
+  .premium-product-banner { min-height: 70vh; align-items: flex-end; padding-bottom: 60px; }
+  
+  .pb-overlay-gradient {
+    background: linear-gradient(to top, rgba(247, 250, 247, 1) 0%, rgba(247, 250, 247, 0.85) 45%, rgba(247, 250, 247, 0.2) 100%);
+  }
+  
+  .pb-minimal-content {
+    margin-top: 250px;
+    max-width: 100%;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  
+  .pb-badge { margin: 0 auto 24px; }
+  .pb-actions { justify-content: center; }
+  
+  .dairy-milk { width: 200px; height: 280px; top: 10%; right: 10%; border-width: 6px; }
+  .dairy-cheese { width: 180px; height: 140px; top: 25%; right: 35%; bottom: auto; }
+  .dairy-curd { display: none; }
+  
+  .glass-1 { top: 8%; right: 35%; }
+  .glass-2 { display: none; }
+}
+
+@media (max-width: 576px) {
+  .pb-heading { font-size: 2.4rem; }
+  .pb-description { font-size: 1.05rem; }
+  .pb-minimal-content { padding: 30px 20px; margin-top: 180px; }
+  .pb-btn { width: 100%; justify-content: center; }
+  
+  .dairy-milk { width: 150px; height: 210px; right: 5%; }
+  .dairy-cheese { width: 130px; height: 100px; right: 30%; top: 20%; }
+  .glass-1 { display: none; }
+}

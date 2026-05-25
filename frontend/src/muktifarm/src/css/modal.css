@@ -1,0 +1,208 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(249, 249, 246, 0.98);
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: backdropIn 0.25s ease both;
+}
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: #fbfbf8;
+  border-radius: 24px;
+  padding: 34px;
+  position: relative;
+  border: 1px solid rgba(93, 115, 93, 0.18);
+  box-shadow: 0 30px 80px rgba(17, 61, 37, 0.18), 0 0 0 1px rgba(255,255,255,0.35);
+  animation: modalIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(46, 125, 79, 0.08);
+  color: var(--green-900);
+  font-size: 1rem;
+  font-weight: 800;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.modal-close:hover {
+  background: var(--green-900);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.modal h3 {
+  margin: 0 0 6px;
+  color: var(--green-900);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.modal .modal-sub {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.modal .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(76, 175, 109, 0.14);
+  color: var(--green-700);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.modal .modal-header {
+  margin-bottom: 24px;
+}
+
+.modal .field {
+  margin-bottom: 18px;
+}
+
+.modal .field label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--green-900);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.modal .field input,
+.modal .field textarea {
+  width: 100%;
+  border: 1px solid rgba(14, 61, 46, 0.14);
+  border-radius: 18px;
+  background: rgba(246, 253, 250, 0.98);
+  padding: 15px 16px;
+  color: #1f3f22;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.modal .field input[readonly] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #4f6b58;
+}
+
+.modal .field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.modal .field input:focus,
+.modal .field textarea:focus {
+  border-color: #8bcf91;
+  box-shadow: 0 0 0 4px rgba(149, 213, 178, 0.18);
+  transform: translateY(-1px);
+}
+
+.modal .field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.modal .actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.modal .btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(14, 61, 46, 0.16);
+  color: var(--green-900);
+  min-width: 110px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.modal .btn-secondary:hover {
+  background: rgba(14, 61, 46, 0.06);
+  transform: translateY(-1px);
+}
+
+.modal .err {
+  margin-top: 8px;
+  color: #c0392b;
+  font-size: 0.88rem;
+}
+
+.modal .btn-submit {
+  width: 100%;
+  margin-top: 6px;
+  background: var(--green-700);
+  color: #fff;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+.modal .btn-submit:hover {
+  background: var(--green-900);
+  transform: translateY(-2px);
+}
+
+.modal-success {
+  text-align: center;
+  padding: 20px 0;
+}
+.modal-success .check {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--green-500);
+  color: #fff;
+  font-size: 1.8rem;
+  display: grid;
+  place-items: center;
+  animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.6) both;
+}
+@keyframes pop {
+  0%   { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 520px) {
+  .modal-backdrop {
+    padding: 14px;
+    align-items: end;
+  }
+  .modal {
+    padding: 26px 20px 22px;
+    border-radius: 20px;
+  }
+}
